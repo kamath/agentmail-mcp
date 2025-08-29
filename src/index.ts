@@ -24,7 +24,6 @@ dotenv.config();
 // Optional: If you have user-level config, define it here
 // This should map to the config in your smithery.yaml file
 export const configSchema = z.object({
-  debug: z.boolean().default(false).describe("Enable debug logging"),
   agentmailApiKey: z
     .string()
     .describe("AgentMail API key for email operations"),
@@ -46,20 +45,6 @@ export default function createStatelessServer({
   const agentMailClient = new AgentMailClient({
     apiKey: config.agentmailApiKey,
   });
-
-  // Add a tool
-  server.tool(
-    "hello",
-    "Say hello to someone",
-    {
-      name: z.string().describe("Name to greet"),
-    },
-    async ({ name }) => {
-      return {
-        content: [{ type: "text", text: `Hello, ${name}!` }],
-      };
-    }
-  );
 
   // Add tool for creating inboxes
   server.tool(
